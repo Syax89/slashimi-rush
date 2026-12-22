@@ -305,6 +305,15 @@ static void step(int dt) {
   }
 }
 
+static void on_accel(AccelData *d, uint32_t n);
+static void listen(bool on) { // the motion sensor runs only during the total slash
+  static bool s_on;
+  if (on == s_on) return;
+  s_on = on;
+  if (on) { accel_data_service_subscribe(2, on_accel); accel_service_set_sampling_rate(ACCEL_SAMPLING_50HZ); }
+  else accel_data_service_unsubscribe();
+}
+
 static uint32_t now(void) { time_t s; uint16_t ms; time_ms(&s, &ms); return (uint32_t)s * 1000 + ms; }
 
 #ifdef BOT // plays by itself, for tests and store pictures
@@ -323,6 +332,7 @@ static void tick(void *data) {
   bot();
 #endif
   step(dt);
+  listen(g.mode == TOTAL);
   layer_mark_dirty(s_layer);
   // The title and the final score stand still, so the timer stops and the battery rests
   bool still = (g.mode == TITLE || g.mode == END) && g.t > 900;
@@ -379,8 +389,13 @@ static void on_accel(AccelData *d, uint32_t n) {
 
 static void on_focus(bool in) { // a notification pauses the game
   s_paused = !in;
-  if (in) wake();
-  else if (s_timer) { app_timer_cancel(s_timer); s_timer = NULL; }
+  if (in) {
+    if (g.mode == PLAY && !g.p.res) g.p.age = 0; // the piece comes in again, with all its time
+    wake();
+  } else {
+    listen(false);
+    if (s_timer) { app_timer_cancel(s_timer); s_timer = NULL; }
+  }
 }
 
 // ---- life cycle
@@ -404,11 +419,9 @@ int main(void) {
   window_set_touch_bridge_disabled(s_window, true);
   window_stack_push(s_window, true);
   touch_service_subscribe(on_touch, NULL);
-  accel_data_service_subscribe(2, on_accel);
-  accel_service_set_sampling_rate(ACCEL_SAMPLING_50HZ);
   app_focus_service_subscribe_handlers((AppFocusHandlers){.did_focus = on_focus, .will_focus = NULL});
   wake();
   app_event_loop();
-  accel_data_service_unsubscribe(); touch_service_unsubscribe(); app_focus_service_unsubscribe();
+  listen(false); touch_service_unsubscribe(); app_focus_service_unsubscribe();
   window_destroy(s_window);
 }
