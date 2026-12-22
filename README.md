@@ -8,6 +8,10 @@ A thirty-second sushi game for **Pebble Time 2** and **Pebble Round 2**, in the 
 
 <p align="center"><img src="store/emery_2.png" alt="An onigiri to cut upwards" width="200"> <img src="store/emery_4.png" alt="The Total Slash" width="200"> <img src="store/gabbro_5.png" alt="The final count on Pebble Round 2" width="228"></p>
 
+## Install
+
+Download `slashimi-rush.pbw` from the [latest release](https://github.com/Syax89/slashimi-rush/releases/latest) and open it on your phone with the Pebble app.
+
 ## How to play
 
 | Cut | Button | Swipe |
@@ -47,7 +51,7 @@ Everything on screen is a polygon, because Pebble cannot tilt text.
 1. Raise `version` in `package.json` and add a section with the same number to [`CHANGELOG.md`](CHANGELOG.md).
 2. Push to `main`.
 
-[`publish.yml`](.github/workflows/publish.yml) then creates the GitHub release and sends the update to the Pebble appstore, live at once. It needs the repository variable `PEBBLE_APP_ID`; without it, pushes are only built.
+[`publish.yml`](.github/workflows/publish.yml) then creates the GitHub release. If the repository variable `PEBBLE_APP_ID` is set, it also sends the update to the Pebble appstore, live at once. Pushes that keep the version are only built.
 
 ## Licence
 

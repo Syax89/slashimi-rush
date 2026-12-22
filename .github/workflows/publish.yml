@@ -1,5 +1,5 @@
 # A new version in package.json on main becomes a GitHub release and an appstore update, live at once.
-# Until the repository variable PEBBLE_APP_ID holds the id of the store listing, it only builds.
+# Until the repository variable PEBBLE_APP_ID holds the id of the store listing, nothing goes to the store.
 # There is no stored password: the store recognises this file, on main, through GitHub's short-lived token.
 # If you rename this file, update the store's dashboard too.
 name: Publish
@@ -60,7 +60,7 @@ jobs:
 
   github:
     needs: build
-    if: github.ref == 'refs/heads/main' && vars.PEBBLE_APP_ID != '' && needs.build.outputs.new == 'true'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.new == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

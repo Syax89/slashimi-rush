@@ -8,6 +8,10 @@ Un gioco di sushi da trenta secondi per **Pebble Time 2** e **Pebble Round 2**, 
 
 <p align="center"><img src="store/emery_2.png" alt="Un onigiri da tagliare in salita" width="200"> <img src="store/emery_4.png" alt="Il Taglio totale" width="200"> <img src="store/gabbro_5.png" alt="Il conto finale su Pebble Round 2" width="228"></p>
 
+## Installazione
+
+Scarica `slashimi-rush.pbw` dall'[ultima release](https://github.com/Syax89/slashimi-rush/releases/latest) e aprilo sul telefono con l'app Pebble.
+
 ## Come si gioca
 
 | Taglio | Tasto | Swipe |
