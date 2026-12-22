@@ -1,0 +1,20 @@
+{
+  "name": "slashimi-rush",
+  "author": "Simone",
+  "version": "1.0.0",
+  "keywords": ["pebble-app", "game", "arcade", "sushi", "pastel"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Slashimi Rush",
+    "uuid": "0cb03542-2cfe-4dfb-b473-57352bb86f58",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "targetPlatforms": ["emery", "gabbro"],
+    "watchapp": { "watchface": false },
+    "messageKeys": [],
+    "resources": {
+      "media": [{ "type": "bitmap", "name": "ICON", "file": "icon.png", "menuIcon": true, "targetPlatforms": ["emery", "gabbro"] }]
+    }
+  }
+}

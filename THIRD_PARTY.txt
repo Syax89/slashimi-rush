@@ -1,0 +1,5 @@
+Slashimi Rush includes:
+
+- Barlow Condensed ExtraBold Italic, by The Barlow Project Authors: the
+  lettering is drawn from its outlines. SIL Open Font License 1.1.
+  https://github.com/jpt/barlow
